@@ -1,6 +1,8 @@
 defmodule WeisssolutionsWeb.Router do
   use WeisssolutionsWeb, :router
 
+  forward "/_status", WeisssolutionsWeb.Status
+
   pipeline :browser do
     plug :accepts, ["html"]
     plug :fetch_session

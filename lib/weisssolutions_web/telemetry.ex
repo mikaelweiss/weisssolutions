@@ -16,7 +16,7 @@ defmodule WeisssolutionsWeb.Telemetry do
       # {Telemetry.Metrics.ConsoleReporter, metrics: metrics()}
     ]
 
-    Supervisor.init(children, strategy: :one_for_one)
+    Supervisor.init(children ++ WeisssolutionsWeb.Status.child_specs(), strategy: :one_for_one)
   end
 
   def metrics do
